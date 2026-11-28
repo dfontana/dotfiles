@@ -58,9 +58,10 @@ line = '''case ":$PATH:" in *":$HOME/.local/share/mise/shims:"*) ;; *) export PA
 [tools]
 "github:dfontana/epc" = "latest"
 # Kitty-native mermaid preview; `gph lsp-connect` backs the gph-preview entry in
-# helix/languages.toml. Resolves once the first release is published.
+# helix/languages.toml.
 "github:dfontana/gph" = "latest"
 "github:dfontana/starjj" = "latest"
+"github:dfontana/tpl" = "latest"
 bat = "latest"
 # merman-lsp ships only on crates.io (GitHub releases carry merman-cli only),
 # so it is built from source and is arch-independent.

@@ -54,7 +54,7 @@ format = "[@$hostname]($style) "
 [directory]
 style = "bold fg:color_5"
 
-# https://gitlab.com/dfontana/starjj
+# https://github.com/dfontana/starjj
 [custom.jj]
 command = "prompt"
 format = "$output"

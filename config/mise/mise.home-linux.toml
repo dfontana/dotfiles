@@ -27,11 +27,12 @@
 "~/.config/mise/tasks.d/home-linux/sddm/SilentSDDM" = { url = "https://github.com/uiriansan/SilentSDDM", ref = "d477613b07ca13729af20cb4699b308ac7348d2f" }
 
 # Native mise unit: ~/.config/systemd/user/dev.mise.arrus.service.
-# Applying bootstrap restarts it, which is appropriate for this desktop service.
+# Keep the unit a no-op on architectures without an arrus release.
 [bootstrap.linux.systemd.units.arrus]
 description = "RPC Impl for Vesktop"
-exec_start = "~/.local/share/mise/shims/arrus"
-environment = { ARRUS_DB_UPDATE_INTERVAL = "14400" }
+exec_start = "{% if arch() == 'x64' %}~/.local/share/mise/shims/arrus{% else %}/usr/bin/true{% endif %}"
+# systemd does not source ~/.mise_env; the shim needs this environment.
+environment = { ARRUS_DB_UPDATE_INTERVAL = "14400", MISE_ENV = "home-linux" }
 restart = "on-failure"
 
 [bootstrap.hooks.post-dotfiles]
@@ -68,7 +69,8 @@ ZMX_HOST = "kossserver.home"
 
 [tools]
 btop = "latest"
-"github:dfontana/arrus" = "latest"
+# No ARM64 asset in the current release.
+"github:dfontana/arrus" = { version = "latest", os = ["linux/x64"] }
 
 [shell_alias]
 open = "xdg-open"
