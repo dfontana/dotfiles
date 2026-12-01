@@ -29,7 +29,8 @@ theme_hl_high = "#cecacd"
 "~/.zshrc" = "../../home/zshrc"
 
 "~/.config/helix" = { source = "../../config/helix", mode = "symlink-each" }
-"~/.config/hunk" = { source = "../../config/hunk", mode = "symlink-each", exclude = ["state.json"]}
+"~/.config/hunk" = { source = "../../config/hunk", mode = "symlink-each", exclude = ["state.json", "extensions"] }
+"~/.config/hunk/extensions" = { source = "../../config/hunk/extensions", mode = "symlink-each", exclude = ["installed"] }
 "~/.config/kitty" = { source = "../../config/kitty", mode = "symlink-each" }
 # Keep JJ's mutable per-repository metadata beside managed configuration.
 "~/.config/jj" = { source = "../../config/jj", mode = "symlink-each", exclude = ["repos", "workspaces"] }
