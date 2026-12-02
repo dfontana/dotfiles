@@ -16,7 +16,8 @@ appends ignored, machine-local `AGENTS.work.md` when that file exists.
 | `pi/agent/AGENTS.md.tmpl` | rendered `~/.claude/CLAUDE.md`, `~/.pi/agent/AGENTS.md` |
 | `AGENTS.md` | tracked input to the global instruction template |
 | `AGENTS.work.md` | optional ignored work-only template input |
-| `skills/` | `~/.agents/skills`, `~/.claude/skills` |
+| `skills/` | `~/.agents/skills`, `~/.claude/skills` (`symlink-each`) |
+| `skills.work/` | optional ignored work-only skills linked into `~/.agents/skills/*` and `~/.claude/skills/*` under `MISE_ENV=work` |
 | `claude/hooks/` | `~/.claude/hooks` |
 | `pi/agent/agents/` | individual links under `~/.pi/agent/agents/` |
 | `pi/agent/subagents.json` | `~/.pi/agent/subagents.json` |
@@ -35,7 +36,7 @@ Per-repository instructions: keep `AGENTS.md` canonical and add a one-line
 
 Repository-managed: generic instructions, instruction/settings templates,
 skills, hooks, and static helper scripts. Machine-local and never tracked:
-`AGENTS.work.md`, rendered settings, credentials/OAuth (`auth.json`,
+`AGENTS.work.md`, `skills.work/`, rendered settings, credentials/OAuth (`auth.json`,
 `.credentials.json`), sessions, histories, caches, plugin/package install
 trees, `trust.json`, `hashline-stats.json`, and other mutable runtime state.
 The `work` profile leaves both Pi `settings.json` and `web-access.json`

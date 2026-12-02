@@ -4,6 +4,10 @@ idiomatic_version_file_enable_tools = ["java"]
 [vars]
 pi_extensions_path = "{{ env.HOME }}/pi-extensions"
 
+[dotfiles]
+"~/.agents/skills/[!.]*" = { source = "../../agents/skills.work/[!.]*", depends = ["~/.agents/skills"] }
+"~/.claude/skills/[!.]*" = { source = "../../agents/skills.work/[!.]*", depends = ["~/.claude/skills"] }
+
 [tools]
 colima = "latest"
 coursier = "latest"

@@ -44,8 +44,8 @@ theme_hl_high = "#cecacd"
 "~/.config/starship.toml" = { source = "templates/starship.toml", mode = "template" }
 "~/.config/starship-git.toml" = { source = "templates/starship-git.toml", mode = "template" }
 
-"~/.agents/skills" = "../../agents/skills"
-"~/.claude/skills" = "../../agents/skills"
+"~/.agents/skills" = { source = "../../agents/skills", mode = "symlink-each", exclude = ["hunk-review"] }
+"~/.claude/skills" = { source = "../../agents/skills", mode = "symlink-each", exclude = ["hunk-review"] }
 "~/.claude/hooks" = "../../agents/claude/hooks"
 "~/.claude/CLAUDE.md" = { source = "../../agents/pi/agent/AGENTS.md.tmpl", mode = "template" }
 "~/.pi/agent/AGENTS.md" = { source = "../../agents/pi/agent/AGENTS.md.tmpl", mode = "template" }
@@ -94,12 +94,14 @@ version = "latest"
 postinstall = '''
   set -eu
   skill_path="$(hunk skill path)"
-  skill_dest="$HOME/.agents/skills/hunk-review/SKILL.md"
 
-  mkdir -p "$(dirname "$skill_dest")"
-  if ! cmp -s "$skill_path" "$skill_dest"; then
-    cp "$skill_path" "$skill_dest"
-  fi
+  for dir in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
+    skill_dest="$dir/hunk-review/SKILL.md"
+    mkdir -p "$(dirname "$skill_dest")"
+    if ! cmp -s "$skill_path" "$skill_dest"; then
+      cp "$skill_path" "$skill_dest"
+    fi
+  done
 '''
 
 [shell_alias]
