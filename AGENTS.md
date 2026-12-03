@@ -27,11 +27,11 @@ Setup:
   Wayland greeter, SilentSDDM assets/fonts, and root-owned configuration.
   This is explicitly opted in: never restart SDDM or edit PAM/autologin.
   Ordinary `mise dot apply` only stages SDDM configuration without sudo.
-- On home-server, dotfiles link service configuration before bootstrap runs
-  secret validation and selective enable/start automatically; privileged
-  firewall/linger setup stays explicit.
-- Machine-specific assets co-locate under config/mise/tasks.d/ (home-linux/,
-  home-server/). update_links.sh and the general link tasks are deleted.
+- Home-server service configuration and bootstrap live in the private
+  `~/servers` repo. This repo provides shared and machine-wide tools and
+  development configuration. Keep the legacy service files until cutover.
+- Machine-specific desktop assets live under `config/mise/tasks.d/home-linux/`.
+  update_links.sh and the general link tasks are deleted.
 
 Coding agents:
 - Shared config lives in agents/ (instructions, skills, Claude adapters, Pi

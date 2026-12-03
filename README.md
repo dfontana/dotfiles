@@ -41,11 +41,9 @@ mkdir -p "$HOME/.config/$name"
 mise bootstrap --yes
 ```
 
-For `home-server`, ensure the private `~/servers` runtime is in place. Before
-the first bootstrap, create `~/servers/secrets.env` from
-`config/mise/tasks.d/home-server/secrets.example.env`, fill in its values, and
-run `chmod 600 ~/servers/secrets.env`. Run `mise run server-init` once after
-bootstrap to configure the firewall and user linger.
+For `home-server`, use the private `~/servers` checkout for service provisioning.
+Its README covers setup and migration. This repo still provides the shared and
+machine-wide tools and shell/editor configuration.
 
 ## SDDM login screen (home-linux)
 
