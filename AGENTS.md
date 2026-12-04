@@ -6,7 +6,8 @@ Machines:
 - home: this is my personal macbook
 - home-linux: this is my personal fedora linux desktop
 - home-server: this is my personal fedora linux server
-- work / werk: these are work related dotfiles for my work latop and should not be checked into version control (hence they are git ignored)
+- work / werk: work-specific dotfiles live in a separate private overlay repo
+  loaded via `~/.config/mise/conf.d/` rather than gitignored in this repo
 
 Semantics:
 - Any tool that can be managed by mise MUST be managed by mise

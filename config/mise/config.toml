@@ -35,7 +35,6 @@ theme_hl_high = "#cecacd"
 # Keep JJ's mutable per-repository metadata beside managed configuration.
 "~/.config/jj" = { source = "../../config/jj", mode = "symlink-each", exclude = ["repos", "workspaces"] }
 "~/.config/lyra" = "../../config/lyra"
-"~/.config/mise" = "../../config/mise"
 "~/.config/zellij" = { source = "../../config/zellij", mode = "symlink-each" }
 "~/.config/zsh" = { source = "../../config/zsh", mode = "symlink-each" }
 

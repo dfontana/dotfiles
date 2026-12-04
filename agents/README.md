@@ -8,16 +8,14 @@ instructions and supported Pi settings are rendered by `mise bootstrap`.
 
 `pi/agent/` mirrors the on-disk layout under `~/.pi/agent`. Mise links the
 read-only agent and extension configuration explicitly. The global instruction
-template always reads tracked `AGENTS.md`; under `MISE_ENV=work`, it also
-appends ignored, machine-local `AGENTS.work.md` when that file exists.
+template always reads tracked `AGENTS.md`; when an overlay sets
+`vars.work_agents_md`, it also appends that file.
 
 | Source | Destination |
 | --- | --- |
 | `pi/agent/AGENTS.md.tmpl` | rendered `~/.claude/CLAUDE.md`, `~/.pi/agent/AGENTS.md` |
 | `AGENTS.md` | tracked input to the global instruction template |
-| `AGENTS.work.md` | optional ignored work-only template input |
 | `skills/` | `~/.agents/skills`, `~/.claude/skills` (`symlink-each`) |
-| `skills.work/` | optional ignored work-only skills linked into `~/.agents/skills/*` and `~/.claude/skills/*` under `MISE_ENV=work` |
 | `claude/hooks/` | `~/.claude/hooks` |
 | `pi/agent/agents/` | individual links under `~/.pi/agent/agents/` |
 | `pi/agent/subagents.json` | `~/.pi/agent/subagents.json` |
@@ -35,12 +33,13 @@ Per-repository instructions: keep `AGENTS.md` canonical and add a one-line
 ## Ownership boundary
 
 Repository-managed: generic instructions, instruction/settings templates,
-skills, hooks, and static helper scripts. Machine-local and never tracked:
-`AGENTS.work.md`, `skills.work/`, rendered settings, credentials/OAuth (`auth.json`,
+skills, hooks, and static helper scripts. Overlay-managed (outside this repo) or
+machine-local and never tracked here: work-specific instructions/skills,
+rendered settings, credentials/OAuth (`auth.json`,
 `.credentials.json`), sessions, histories, caches, plugin/package install
 trees, `trust.json`, `hashline-stats.json`, and other mutable runtime state.
 The `work` profile leaves both Pi `settings.json` and `web-access.json`
-unmanaged so existing work-specific values remain untouched.
+unmanaged here so an overlay or local values remain untouched.
 
 ## Settings ownership
 
