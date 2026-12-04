@@ -1,0 +1,9 @@
+[director]
+name = "Demi"
+exclude_tools = ["subagent"]
+
+[review]
+command = ["tuicr"]
+
+[artifacts]
+port = 3000

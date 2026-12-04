@@ -35,6 +35,7 @@ theme_hl_high = "#cecacd"
 # Keep JJ's mutable per-repository metadata beside managed configuration.
 "~/.config/jj" = { source = "../../config/jj", mode = "symlink-each", exclude = ["repos", "workspaces"] }
 "~/.config/lyra" = "../../config/lyra"
+"~/.config/demi" = "../../config/demi"
 "~/.config/zellij" = { source = "../../config/zellij", mode = "symlink-each" }
 "~/.config/zsh" = { source = "../../config/zsh", mode = "symlink-each" }
 
@@ -55,16 +56,15 @@ theme_hl_high = "#cecacd"
 line = '''case ":$PATH:" in *":$HOME/.local/share/mise/shims:"*) ;; *) export PATH="$HOME/.local/share/mise/shims:$PATH" ;; esac'''
 
 [tools]
+"github:dfontana/demi" = "latest"
 "github:dfontana/epc" = "latest"
-# Kitty-native mermaid preview; `gph lsp-connect` backs the gph-preview entry in
-# helix/languages.toml.
 "github:dfontana/gph" = "latest"
 "github:dfontana/starjj" = "latest"
 "github:dfontana/tpl" = "latest"
 bat = "latest"
 # merman-lsp ships only on crates.io (GitHub releases carry merman-cli only),
 # so it is built from source and is arch-independent.
-"cargo:merman-lsp" = "0.8.0-alpha.3"
+"cargo:merman-lsp" = "0.12.4"
 delta = "latest"
 eza = "latest"
 fd = "latest"
