@@ -16,8 +16,9 @@ Semantics:
 
 Setup:
 - Linking and tool installation are done by `mise bootstrap`. Machine identity
-  comes from MISE_ENV (~/.mise_env); config/mise/mise.<env>.toml adds that
-  machine's declarations and hooks.
+  comes from `~/.config/mise/miserc.local.toml` (with `auto_env = true` in
+  `config/mise/miserc.toml`); `config/mise/mise.<env>.toml` adds that machine's
+  declarations and hooks.
 - On home-linux, bootstrap clones the Rose Pine icon repo (see
   config/mise/tasks.d/home-linux/gtk-icons/) and pinned SilentSDDM before
   linking, then refreshes font and GTK icon caches in post-dotfiles hooks.

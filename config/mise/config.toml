@@ -36,8 +36,8 @@ theme_hl_high = "#cecacd"
 "~/.config/jj" = { source = "../../config/jj", mode = "symlink-each", exclude = ["repos", "workspaces"] }
 "~/.config/lyra" = "../../config/lyra"
 "~/.config/mise" = "../../config/mise"
-"~/.config/zellij" = "../../config/zellij"
-"~/.config/zsh" = "../../config/zsh"
+"~/.config/zellij" = { source = "../../config/zellij", mode = "symlink-each" }
+"~/.config/zsh" = { source = "../../config/zsh", mode = "symlink-each" }
 
 "~/.config/helix/config.toml" = { source = "templates/helix/config.toml", mode = "template" }
 "~/.config/kitty/theme.conf" = { source = "templates/kitty/theme.conf", mode = "template" }

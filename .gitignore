@@ -17,6 +17,8 @@ bun.lock
 node_modules
 config/zellij/layouts/werk-*
 .pi/
+config/mise/*.local.toml
+config/mise/conf.d/
 config/mise/tasks.d/home-linux/gtk-icons/rose-pine/
 config/mise/tasks.d/home-linux/fonts/dist/
 config/mise/tasks.d/home-linux/sddm/SilentSDDM/

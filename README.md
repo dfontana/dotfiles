@@ -15,23 +15,24 @@ Clone this repo and choose its machine environment:
 git clone <this repo> && cd dotfiles
 mkdir -p ~/.config
 ln -ns "$PWD/config/mise" ~/.config/mise
-printf "export MISE_ENV='%s'\n" '<machine>' >~/.mise_env
-export MISE_ENV='<machine>' # home | home-linux | home-server | work
+printf 'env = ["%s"]\n' '<machine>' >~/.config/mise/miserc.local.toml
 mise bootstrap --yes
 ```
 
-`MISE_ENV` is `home` (macOS), `home-linux` (Fedora desktop), `home-server`
-(Fedora server), or `work` (work laptop). It is loaded from `~/.mise_env` in
-new shells.
+`<machine>` is `home` (macOS), `home-linux` (Fedora desktop), `home-server`
+(Fedora server), or `work` (work laptop). Mise reads it from
+`~/.config/mise/miserc.local.toml` (gitignored) along with `auto_env = true`
+from `config/mise/miserc.toml` for platform files.
 
 ### Migrating from direct linking
 
 Before bootstrapping an existing machine, replace any whole-directory symlink
-that now contains separately managed templates with a real directory. Otherwise
-mise may render into the repository or create self-referential links:
+that now uses `symlink-each` (or contains separately managed templates) with a
+real directory. Otherwise mise may render into the repository or create
+self-referential links:
 
 ```sh
-# Repeat for each affected directory (for example: helix or kitty).
+# Repeat for each affected directory (for example: helix, kitty, zsh, zellij).
 name=helix
 unlink "$HOME/.config/$name" # removes only the symlink, not its repository target
 mkdir -p "$HOME/.config/$name"

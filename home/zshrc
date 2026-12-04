@@ -25,10 +25,10 @@ _evalcache() {
     source "$cacheFile"
   elif command -v "$name" >/dev/null; then
     mkdir -p "$ZSH_EVALCACHE_DIR"
-    eval "${(q)@}" >| "$cacheFile" && zcompile "$cacheFile" && source "$cacheFile"
+    eval "${(q)@}" >|"$cacheFile" && zcompile "$cacheFile" && source "$cacheFile"
   fi
 }
-zshcache-rebuild() {  # clear all shell-startup caches; they rebuild on next shell
+zshcache-rebuild() { # clear all shell-startup caches; they rebuild on next shell
   rm -rf "$ZSH_EVALCACHE_DIR" "${ZSH_CACHE_DIR:-$ZSH/cache}/completions"
   rm -f "${ZSH_CACHE_DIR:-$ZSH/cache}/brew-prefix" "${ZDOTDIR:-$HOME}"/.zcompdump*
   echo "cleared caches; open a new shell to rebuild"
@@ -43,17 +43,19 @@ _zsh_install_completions() {
   for tool in ${(k)comps}; do
     [[ -f "$cache/_$tool" ]] && continue
     command -v "$tool" &>/dev/null || continue
-    eval "${comps[$tool]}" >| "$cache/_$tool" 2>/dev/null && new=1 || rm -f "$cache/_$tool"
+    eval "${comps[$tool]}" >|"$cache/_$tool" 2>/dev/null && new=1 || rm -f "$cache/_$tool"
   done
-  (( new )) && rm -f "${ZDOTDIR:-$HOME}"/.zcompdump*  # reindex this startup
+  ((new)) && rm -f "${ZDOTDIR:-$HOME}"/.zcompdump* # reindex this startup
 }
 
 # brew completions on $fpath; memoize slow `brew --prefix` (fork-free read after 1st run)
 _zsh_brew_fpath() {
   local cache="${ZSH_CACHE_DIR:-$ZSH/cache}/brew-prefix" prefix
-  if [[ -s "$cache" ]]; then prefix="$(<"$cache")"
+  if [[ -s "$cache" ]]; then
+    prefix="$(<"$cache")"
   elif command -v brew &>/dev/null; then
-    mkdir -p "${cache:h}"; prefix="$(brew --prefix)" && print -r -- "$prefix" >| "$cache"
+    mkdir -p "${cache:h}"
+    prefix="$(brew --prefix)" && print -r -- "$prefix" >|"$cache"
   fi
   [[ -n "$prefix" ]] && FPATH="$prefix/share/zsh/site-functions:$FPATH"
 }
@@ -79,8 +81,7 @@ fi
 for conf in "$HOME/.config/zsh/"*.zsh; do source "$conf"; done
 unset conf
 
-# mise (envs: home, home-linux, work, workbox)
-[ -f "$HOME/.mise_env" ] && source "$HOME/.mise_env"
+# mise (machine env selected in ~/.config/mise/miserc.local.toml)
 command -v mise &>/dev/null && eval "$(mise activate zsh)"
 
 # fzf --zsh sets keybindings/widgets, so it's sourced (memoized) not fpath'd
