@@ -42,8 +42,8 @@ mise bootstrap --yes
 ```
 
 For `home-server`, use the private `~/servers` checkout for service provisioning.
-Its README covers setup and migration. This repo still provides the shared and
-machine-wide tools and shell/editor configuration.
+Follow `~/servers/README.md` for service setup. This repo provides the shared
+tools and shell/editor configuration.
 
 ## SDDM login screen (home-linux)
 

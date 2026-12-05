@@ -56,8 +56,7 @@ unmanaged here so an overlay or local values remain untouched.
 - **Pi `~/.pi/agent/settings.json`**: on `home`, `home-linux`, and
   `home-server`, rendered by Mise from `pi/agent/settings.json`. The selected
   environment supplies `pi_extensions_path` for the local extension checkout
-  (`~/code/pi-extensions` on home/home-linux and
-  `~/opencode/pi-extensions` on home-server), plus an optional comma-separated
+  (`~/code/pi-extensions` on all three home profiles), plus an optional comma-separated
   `pi_plugins` list appended to the package declarations. For example,
   home-linux adds `git:github.com/huggingface/pi-llama`. The remaining
   settings define provider/model/thinking, theme, package declarations, and an

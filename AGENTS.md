@@ -29,7 +29,7 @@ Setup:
   Ordinary `mise dot apply` only stages SDDM configuration without sudo.
 - Home-server service configuration and bootstrap live in the private
   `~/servers` repo. This repo provides shared and machine-wide tools and
-  development configuration. Keep the legacy service files until cutover.
+  development configuration.
 - Machine-specific desktop assets live under `config/mise/tasks.d/home-linux/`.
   update_links.sh and the general link tasks are deleted.
 
