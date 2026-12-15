@@ -1,6 +1,9 @@
 [settings]
 dotfiles.default_mode = "symlink"
 
+[settings.self_update]
+auto = true
+
 [vars]
 font_family = "IosevkaCustom Nerd Font Mono Extended"
 font_family_bold = "IosevkaCustom Nerd Font Mono Extended Bold"
