@@ -114,13 +114,24 @@ PanelWindow {
     }
   }
 
+  component RoundedInputRegion: Region {
+    id: region
+    required property real cornerRadius
+
+    // Quickshell 0.2 only supports rectangular hit areas here.
+    Component.onCompleted: {
+      if ("radius" in region)
+        region.radius = Qt.binding(() => region.cornerRadius)
+    }
+  }
+
   Region {
     id: islandInputRegion
 
-    Region {
+    RoundedInputRegion {
       item: island
       shape: RegionShape.Rect
-      radius: BarMetrics.compactRadius
+      cornerRadius: BarMetrics.compactRadius
     }
 
     Region {
@@ -137,12 +148,12 @@ PanelWindow {
       height: BarMetrics.compactRadius * root.rightCornerProgress
     }
 
-    Region {
+    RoundedInputRegion {
       x: workspaceDrawer.visibleLeft
       y: workspaceDrawer.y
       width: workspaceDrawer.visibleWidth
       height: workspaceDrawer.inputHeight
-      radius: workspaceDrawer.cardRadius
+      cornerRadius: workspaceDrawer.cardRadius
     }
 
     Region {
@@ -164,12 +175,12 @@ PanelWindow {
         workspaceDrawer.inputHeight)
     }
 
-    Region {
+    RoundedInputRegion {
       x: launcherDrawer.visibleLeft
       y: launcherDrawer.y
       width: launcherDrawer.visibleWidth
       height: launcherDrawer.inputHeight
-      radius: launcherDrawer.cardRadius
+      cornerRadius: launcherDrawer.cardRadius
     }
 
     Region {
@@ -191,12 +202,12 @@ PanelWindow {
         launcherDrawer.inputHeight)
     }
 
-    Region {
+    RoundedInputRegion {
       x: notificationDrawer.visibleLeft
       y: notificationDrawer.y
       width: notificationDrawer.visibleWidth
       height: notificationDrawer.inputHeight
-      radius: notificationDrawer.cardRadius
+      cornerRadius: notificationDrawer.cardRadius
     }
 
     Region {
