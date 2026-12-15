@@ -99,6 +99,45 @@ echo "Installed SDDM theme: $theme. Takes effect at the next SDDM restart/reboot
 echo "SDDM was not restarted; your current session is unchanged."
 '''
 
+["sddm:immurok"]
+description = "Build the immurok SELinux policy (add --install to apply it with sudo)"
+dir = "{{ env.HOME }}/.config/mise/tasks.d/home-linux/sddm/immurok"
+usage = 'flag "--install" help="Install the policy and relabel the running immurok PAM socket"'
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+build=$(mktemp -d)
+trap 'rm -rf -- "$build"' EXIT
+checkmodule -M -m -E -o "$build/immurok_sddm.mod" immurok_sddm.te
+semodule_package -o "$build/immurok_sddm.pp" -m "$build/immurok_sddm.mod" -f immurok_sddm.fc
+
+if [[ ${usage_install:-false} != true ]]; then
+  echo "Policy built successfully. Use --install to apply it."
+  exit 0
+fi
+if ! selinuxenabled || [[ $(systemctl show -p LoadState --value immurok-daemon.service) != loaded ]]; then
+  echo "Installation requires SELinux and the immurok-daemon service on Fedora." >&2
+  exit 1
+fi
+sudo semodule -i "$build/immurok_sddm.pp"
+if [[ -d /run/immurok ]]; then
+  sudo restorecon -v /run/immurok
+fi
+
+# A namespace denial prevents socket creation. Allow two 5s restart intervals
+# for systemd to retry with the updated policy, without restarting a live daemon.
+for _ in {1..10}; do
+  [[ -S /run/immurok/pam.sock ]] && break
+  sleep 1
+done
+if [[ ! -S /run/immurok/pam.sock ]]; then
+  echo "Policy installed but pam.sock is missing. Check systemctl status immurok-daemon.service." >&2
+  exit 1
+fi
+sudo restorecon -v /run/immurok/pam.sock
+matchpathcon -V /run/immurok /run/immurok/pam.sock
+'''
+
 ["sddm:setup"]
 description = "Install SilentSDDM, apply the staged configuration, and enable SDDM (no restart)"
 depends = ["sddm:theme"]

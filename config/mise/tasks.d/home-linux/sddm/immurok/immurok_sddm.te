@@ -1,0 +1,30 @@
+module immurok_sddm 1.1;
+
+require {
+    type init_t;
+    type xdm_t;
+    type unconfined_service_t;
+    type var_run_t;
+    attribute file_type;
+    attribute pidfile;
+    attribute non_auth_file_type;
+    class dir mounton;
+    class sock_file write;
+}
+
+# Fedora uses pidfile for /run lookup and non_auth_file_type for directories
+# created by systemd-tmpfiles (/usr/lib/tmpfiles.d/immurok.conf).
+type immurok_run_t, file_type, pidfile, non_auth_file_type;
+type immurok_pam_sock_t, file_type, pidfile;
+
+# systemd bind-mounts RuntimeDirectory into the daemon's private mount
+# namespace for ProtectSystem=strict, before the daemon can create pam.sock.
+allow init_t immurok_run_t:dir mounton;
+
+# Label the PAM socket at bind time, even after a daemon restart.
+# Keep other sockets (including agent.sock) at their original default.
+type_transition unconfined_service_t immurok_run_t:sock_file var_run_t;
+type_transition unconfined_service_t immurok_run_t:sock_file immurok_pam_sock_t "pam.sock";
+
+# Fedora already permits the stream connectto; only the pathname was denied.
+allow xdm_t immurok_pam_sock_t:sock_file write;

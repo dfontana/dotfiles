@@ -58,6 +58,52 @@ Ordinary `mise dot apply` only stages configuration; it never invokes the
 privileged setup. `sddm:configure` refreshes only its staged file with
 `mise --no-hooks dot apply`, preventing unrelated hook execution.
 
+## Optional immurok fingerprint login (Fedora)
+
+This is separate from bootstrap and `sddm:setup`. Only the SELinux policy
+sources in `immurok/` belong in the repo, not compiled packages, logs, keys
+or pairing data. Review the task and both sources before installing as root.
+
+On a fresh machine, install and pair immurok separately. With SELinux enabled
+and `immurok-daemon` installed and enabled, use the `home-linux` environment:
+
+```sh
+sudo dnf install checkpolicy policycoreutils libselinux-utils
+mise run sddm:immurok            # compile in a temporary directory, no sudo
+mise run sddm:immurok --install  # build, install or update, and verify labels
+```
+
+The policy lets SDDM (`xdm_t`) write to the dedicated `pam.sock` label, not
+generic runtime sockets or `agent.sock`. The transition for recreated sockets
+assumes Fedora runs immurok as `unconfined_service_t`. Recheck it if the vendor
+starts shipping its own policy. No SDDM restart is needed.
+
+On cold boot, systemd (`init_t`) needs `mounton` on the labeled runtime
+directory to set up the daemon's mount namespace. A missing permission here
+causes `226/NAMESPACE` before `pam.sock` exists. Re-run the install command
+above even if the socket is missing: the task waits for systemd's automatic
+retry. Check `immurok-cli status` for a connection and test a full reboot,
+not just a screen lock.
+
+**PAM is manual.** On the tested Fedora setup, `/etc/pam.d/sddm` has this
+line immediately before `auth substack password-auth`:
+
+```pam
+auth        sufficient    pam_immurok.so timeout=10
+```
+
+Keep a working TTY and the password fallback. Back up the local PAM file before
+editing; don't replace it with a copy from another machine. Test both login
+methods at SDDM: press Enter with the password blank, then touch the sensor.
+A terminal-only PAM test doesn't exercise SDDM's SELinux domain.
+
+To undo, remove the manual PAM line if you added it, then run:
+
+```sh
+sudo semodule -r immurok_sddm
+sudo restorecon -v /run/immurok /run/immurok/pam.sock
+```
+
 ## Configuration ownership and themes
 
 The template is `config/mise/templates/sddm/zz-hyprland.conf`.

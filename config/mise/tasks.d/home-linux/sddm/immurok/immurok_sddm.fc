@@ -1,0 +1,2 @@
+/run/immurok                 -d  system_u:object_r:immurok_run_t:s0
+/run/immurok/pam\.sock      -s  system_u:object_r:immurok_pam_sock_t:s0
